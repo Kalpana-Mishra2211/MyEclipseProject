@@ -1,0 +1,39 @@
+package package_DSA;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.*;
+
+
+
+
+class Graph_n{
+ int vertices;
+	Graph_n(int vertices){
+		this.vertices=vertices;
+	}
+	
+//Creating Empty Lists in Array	
+List <List<Integer>> graph = new ArrayList<>();
+
+for(int i=0;i<vertices;i++) {
+	graph.add(new ArrayList());
+}
+
+}
+	
+	
+
+
+public class Graph_List {
+	public static void main(String[] args) {
+		
+
+		Graph_n g=new Graph_n(5);
+		
+
+	
+		
+	}
+}

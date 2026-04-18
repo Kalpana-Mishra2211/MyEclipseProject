@@ -1,0 +1,17 @@
+package package_DSA;
+
+class Graph1{
+	int vertices;
+	public Graph1(int vertices) {
+		this.vertices = vertices;
+	}
+	
+	List List<Integer>= new ArrayList()<>;
+	
+}
+
+
+public class Graph_using_List {
+
+	public static void main(String[] args) {}
+}

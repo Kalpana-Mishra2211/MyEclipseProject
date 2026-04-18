@@ -1,0 +1,48 @@
+package package_DSA;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.*;
+
+
+class Graph1{
+	
+	
+public void addEdges(List <List<Integer>> graph,int src,int dest ) {
+	graph.get(src).add(dest);
+	graph.get(dest).add(src);
+}
+	
+public void print(List <List<Integer>> graph,int vertices ) {
+	for(int i=0;i<vertices;i++) {
+		for(int data:graph.get(i)) {
+			System.out.print(i+"="+data);
+		}
+	}
+}
+	
+	
+}
+
+
+public class Graph_using_List {
+
+	public static void main(String[] args) {
+		Graph1 g=new Graph1();
+		int vertices=5;
+		List <List<Integer>> graph= new ArrayList<>();
+		for(int i=0;i<vertices;i++) {
+			graph.add(new ArrayList());
+		}
+		
+		g.addEdges(graph,0,1);
+		g.addEdges(graph,0,2);
+		g.addEdges(graph,1,2);
+		g.addEdges(graph,1,4);
+		g.addEdges(graph,2,3);
+		g.addEdges(graph,2,4);
+		g.addEdges(graph,3,4);
+		
+		
+	}
+}

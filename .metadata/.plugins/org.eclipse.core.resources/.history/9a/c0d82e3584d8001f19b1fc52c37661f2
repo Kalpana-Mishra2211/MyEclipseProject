@@ -1,0 +1,175 @@
+package package_DSA;
+
+class linked_list{
+	Node head;
+	class Node{
+		int data;
+		Node next;
+		
+		Node(int data){
+			this.data=data;
+			this.next=null;			
+		}
+	}
+	
+	
+    public  Node reverseKGroup(int k) {
+        if (head == null) return null;
+
+        // Step 1: Check if there are at least k nodes to reverse
+        Node current = head;
+        int count = 0;
+        while (current != null && count < k) {
+            current = current.next;
+            count++;
+        }
+
+        // If there are fewer than k nodes, return the head as is
+        if (count < k) return head;
+
+        // Step 2: Reverse the first k nodes
+        Node prev = null, next = null;
+        current = head;
+
+        for (int i = 0; i < k; i++) {
+            next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+
+        // Step 3: Recursively call reverseKGroup for the remaining nodes
+        if (next != null) {
+            head.next = reverseKGroup( k);
+        }
+
+        // Return the new head of the reversed group
+        return prev;
+    }
+	
+	public boolean search(int data){
+		
+		Node temp=head;
+		while(temp.next!=null) {
+			if(temp.data==data) {
+				System.out.println(temp.data+" "+"Found the data");
+				return true;
+			}
+			temp=temp.next;
+		}
+		System.out.println(data+" "+"Not Found the data");
+		return false;
+	}
+	
+	public void addlast(int data){
+		Node newNode= new Node(data);
+		if(head==null) {
+			head=newNode;
+			return;
+		}
+		
+		Node temp = head;
+		while(temp.next!=null) {
+			temp=temp.next;
+		}
+		temp.next=newNode;
+	}
+	
+	public void addFirst(int data) {
+		Node newNode= new Node(data);
+		if(head==null) {
+			head=newNode;
+			return;
+		}
+		newNode.next=head;
+		head=newNode;
+	}
+	
+	public void addMid(int data ,int index){
+		Node newNode= new Node(data);
+		int count=1;
+		if(head==null) {
+			return;
+		}
+		
+		Node temp = head;
+		while(count!=index-1) {
+			count++;
+			temp=temp.next;
+		}
+		newNode.next=temp.next;
+		temp.next=newNode;
+		
+	}
+	
+	
+    public void removeAtFirst() {
+    	if(head==null) {
+			System.out.print("Head is empty");			
+			return;
+		}
+    	Node temp=head;
+        head=temp.next;
+         
+   }
+    
+    public void removeAtlast() {
+    	if(head==null) {
+			System.out.print("Head is empty");			
+			return;
+		}
+    	if(head.next==null) {
+		head=null;
+		}
+    	Node temp=head;
+        while(temp.next.next!=null) {
+        	temp=temp.next;
+        }
+        temp.next=null;
+         
+   }
+    
+    
+    public void removeAtIndex(int index) {
+    	if(head==null) {
+			System.out.print("Head is empty");			
+			return;
+		}
+    int count=1 ;
+    Node temp=head;
+        while(count!=index-1) {
+        	temp=temp.next;
+        	count++;
+        }
+        temp.next=temp.next.next;
+         
+   }
+	
+	public void display() {
+		Node temp = head;
+		while(temp!=null) {
+			//System.out.println(temp+" ");
+			System.out.print(temp.data+" ");
+			temp=temp.next;
+		}
+		
+		System.out.println();
+	}
+}
+
+
+public class LinkedList {
+
+	public static void main(String[] args) {
+		linked_list list = new linked_list();
+	list.addlast(1);
+	list.addlast(2);
+	list.addlast(3);
+	list.addlast(4);
+	list.addlast(5);
+    list.display();
+	list.reverseKGroup(3);
+
+	}
+
+}
